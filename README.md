@@ -66,12 +66,32 @@ HTML page, CISA KEV), for publication under **endpoints** on owlman.info.
 | 9 | Six steps separate a link from code execution, and the line between steps 5 and 6 is the sandbox. This part walks the chain the corpus documents, then does the honest blast-radius math — because for an admin workstation, the chain does not need to reach step 6 to be an incident. |
 | 10 | The remediation ladder for a browser zero-day is short, and only its top rung is architectural. This part walks the table the corpus gives, prices each rung, and ends where every honest disclosure in this corpus ends: with the fix that actually works, and the residual risk that remains. |
 
+## Patch artefact (upstream V8 commit, verified 2026-11-30)
+
+- `PATCH/v8-cve-2026-85046.patch` — the real upstream fix: V8 commit
+  `e0562d87ad9c17042b581582c99237d798572e67`, "Don't inline
+  Array.prototype.sort on mixed elements kinds" (Jakob Linke, 7 Aug 2026).
+  Two compiler files plus a regression test, 111 insertions; it refuses the
+  Turbofan and Maglev inline sort when receiver maps disagree on elements kind.
+- `PATCH/BUILD.md` — provenance (gitiles/GitHub/Chromium review links, parent
+  `b74028b`), the mechanism the commit documents, apply/build instructions,
+  and the verification record.
+- `PATCH/SHA256SUMS` — patch hash, fixed-blob hashes, parent/fix SHAs.
+- `PATCH/build-patched.sh` — fetch V8 at the parent revision, apply, build
+  recipe.
+- Verified: applies clean to the exact parent `b74028b`; the patched files and
+  the new regression test are byte-identical to the blobs at the fixed commit;
+  correctly rejected on the fixed tree. No local V8/Chromium build was
+  attempted (toolchain/size); compilation is attested by the commit landing in
+  V8 main and shipping in Chrome 152.0.7977.82.
+
 ## GitHub + download (2026-11-30, live)
 
 - Repo: **github.com/joomo-enterprises/chrome** (public) — this whole folder
-  (10 parts, README, images/, other_images/, build scripts).
-- Release: **v1.0.0** — `chrome-cve-2026-85046-docs.zip` (README + all 10
-  parts as markdown), 24 KB.
+  (10 parts, README, images/, other_images/, build scripts, PATCH/).
+- Release: **v1.1.0** — `chrome-cve-2026-85046-docs-and-patch.zip`
+  (README + all 10 parts + `PATCH/`, including the upstream fix). The
+  docs-only **v1.0.0** asset remains for history.
 - Published on owlman.info under `endpoints`
   (`_id 6b05f6dcdb3012c767d50e74`): all 10 articles live at
   `https://owlman.info/article/endpoints/chrome-part-0N-*`
@@ -79,7 +99,7 @@ HTML page, CISA KEV), for publication under **endpoints** on owlman.info.
 - Download module: dir_item `chrome-cve-2026-85046-documentation-set`
   (kind download, `topic_slug: endpoints`, `series: chrome-part-`) shows at
   the foot of every published Chrome article — blurb + one Continue →
-  `/downloads/item/6b0c88486766d45fa69163d1` (v1.0.0).
+  `/downloads/item/6b0c88486766d45fa69163d1` (v1.1.0).
 
 ## Source corpus
 
