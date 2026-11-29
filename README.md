@@ -66,6 +66,21 @@ HTML page, CISA KEV), for publication under **endpoints** on owlman.info.
 | 9 | Six steps separate a link from code execution, and the line between steps 5 and 6 is the sandbox. This part walks the chain the corpus documents, then does the honest blast-radius math — because for an admin workstation, the chain does not need to reach step 6 to be an incident. |
 | 10 | The remediation ladder for a browser zero-day is short, and only its top rung is architectural. This part walks the table the corpus gives, prices each rung, and ends where every honest disclosure in this corpus ends: with the fix that actually works, and the residual risk that remains. |
 
+## GitHub + download (2026-11-30, live)
+
+- Repo: **github.com/joomo-enterprises/chrome** (public) — this whole folder
+  (10 parts, README, images/, other_images/, build scripts).
+- Release: **v1.0.0** — `chrome-cve-2026-85046-docs.zip` (README + all 10
+  parts as markdown), 24 KB.
+- Published on owlman.info under `endpoints`
+  (`_id 6b05f6dcdb3012c767d50e74`): all 10 articles live at
+  `https://owlman.info/article/endpoints/chrome-part-0N-*`
+  (verified 200, two figures each, images 200, sitemap carries all 10).
+- Download module: dir_item `chrome-cve-2026-85046-documentation-set`
+  (kind download, `topic_slug: endpoints`, `series: chrome-part-`) shows at
+  the foot of every published Chrome article — blurb + one Continue →
+  `/downloads/item/6b0c88486766d45fa69163d1` (v1.0.0).
+
 ## Source corpus
 
 - `/mnt/d/k/internetworking/c2-c3-bugs/08-google-chrome-cve-2026-85046.md`
