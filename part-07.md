@@ -72,14 +72,33 @@ The corpus is careful about this line, and so is this series:
 version and commit, the KEV dates and deadline, the EPSS value at record time,
 and exploitation in the wild.
 
-**Inferred:** the specific invalidation point (the comparator mutating the
-element kind during the sort) and the addrof/fakeobj derivation. Both are the
-canonical shape for this bug class and are consistent with the component named
-in the advisory; public research notes referenced by the corpus describe it as
-an inline-sort type confusion.
+**Inferred, and now confirmed by the public fix:** the specific invalidation
+point (the comparator mutating the element kind during the sort) and the
+addrof/fakeobj derivation. Both are the canonical shape for this bug class and
+are consistent with the component named in the advisory; public research notes
+referenced by the corpus describe it as an inline-sort type confusion.
 
 **Unknown:** the exact sandbox-escape chain used in the wild, and whether the
 in-the-wild exploit targeted desktop or a mobile platform.
+
+## The committed fix
+
+The upstream fix is V8 commit `e0562d87ad9c17042b581582c99237d798572e67` —
+*"[compiler] Don't inline Array.prototype.sort on mixed elements kinds."* It is
+not a patch to the sort builtin itself. It requires **all receiver maps at a
+call site to agree on their elements kind** before either compiler inlines
+sort: Turbofan bails out of the reduction in `js-call-reducer.cc`, and Maglev
+fails the reduction in `maglev-graph-builder.cc`. Monomorphic sites, and
+polymorphic sites whose maps share an elements kind, keep the fast path; sites
+with mixed kinds fall back to the generic builtin.
+
+The commit message also sharpens the mechanism this part describes. The check
+after the callback was not absent — it accepted the narrowed map because the
+entry map set was a **union of element kinds** (`{PACKED_SMI, PACKED}` unions
+to `PACKED_ELEMENTS`). The copy-back was therefore specialised on a kind no
+single receiver had to have, and it stored snapshotted heap objects into a
+Smi-elements array. Requiring the maps to agree removes the union that made the
+post-callback check unsound.
 
 ## Why it is the fundamental flaw
 

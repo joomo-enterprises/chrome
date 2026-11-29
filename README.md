@@ -73,6 +73,7 @@ HTML page, CISA KEV), for publication under **endpoints** on owlman.info.
   Array.prototype.sort on mixed elements kinds" (Jakob Linke, 7 Aug 2026).
   Two compiler files plus a regression test, 111 insertions; it refuses the
   Turbofan and Maglev inline sort when receiver maps disagree on elements kind.
+  Part 7 (`part-07.md`) documents the committed fix in the series body.
 - `PATCH/BUILD.md` — provenance (gitiles/GitHub/Chromium review links, parent
   `b74028b`), the mechanism the commit documents, apply/build instructions,
   and the verification record.
@@ -89,9 +90,10 @@ HTML page, CISA KEV), for publication under **endpoints** on owlman.info.
 
 - Repo: **github.com/joomo-enterprises/chrome** (public) — this whole folder
   (10 parts, README, images/, other_images/, build scripts, PATCH/).
-- Release: **v1.1.0** — `chrome-cve-2026-85046-docs-and-patch.zip`
-  (README + all 10 parts + `PATCH/`, including the upstream fix). The
-  docs-only **v1.0.0** asset remains for history.
+- Release: **v1.1.1** — `chrome-cve-2026-85046-docs-and-patch.zip`
+  (README + all 10 parts + `PATCH/`, including the upstream fix; part 7 now
+  documents the committed V8 fix). The docs-only **v1.0.0** and the first
+  patch release **v1.1.0** remain for history.
 - Published on owlman.info under `endpoints`
   (`_id 6b05f6dcdb3012c767d50e74`): all 10 articles live at
   `https://owlman.info/article/endpoints/chrome-part-0N-*`

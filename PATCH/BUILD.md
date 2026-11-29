@@ -105,7 +105,10 @@ flow.
 
 ## Note on the series
 
-The ten articles describe the mechanism as the corpus recorded it and label
-the invalidation point as inferred. This commit is the public confirmation:
-the fix is not a patch to the sort builtin itself but a refusal to inline
-`Array.prototype.sort` when the receiver maps disagree on elements kind.
+Part 7 of the disclosure set documents this commit under "The committed fix".
+The corpus's inferred invalidation point (a comparator narrowing the receiver's
+element kind during an inlined sort) is confirmed by the commit message: the
+post-callback check accepted the narrowed map because the entry map set was a
+union of element kinds. The fix is not a patch to the sort builtin itself but a
+refusal to inline `Array.prototype.sort` when the receiver maps disagree on
+elements kind.
